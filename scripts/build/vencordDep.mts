@@ -12,7 +12,10 @@ const names: Record<string, string> = {
     utils: "Vencord.Util",
     api: "Vencord.Api",
     "api/settings": "Vencord",
-    components: "Vencord.Components"
+    components: "Vencord.Components",
+    // Vencord.Components.Heading is the component itself, not a module namespace.
+    // Named imports ({ Heading }) need the namespace so __toESM can expose .Heading.
+    "components/Heading": "Vencord.Components"
 };
 
 export default globalExternalsWithRegExp({
